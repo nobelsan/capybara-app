@@ -1,0 +1,480 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #fff9e6 0%, #ffe4b5 50%, #ffd89b 100%);
+    min-height: 100vh;
+    padding-bottom: 100px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 导航栏 */
+.nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    z-index: 100;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, #ff9f43 0%, #ff6b35 100%);
+    color: white;
+}
+
+.nav-btn span {
+    font-size: 12px;
+}
+
+/* 页面 */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 标题 */
+h1 {
+    text-align: center;
+    background: linear-gradient(135deg, #ff6b35 0%, #ff9f43 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+/* 积分卡片 */
+.points-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.point-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.point-card.points {
+    background: linear-gradient(135deg, #ff9f43 0%, #ff6b35 100%);
+    color: white;
+}
+
+.point-card.honor {
+    background: linear-gradient(135deg, #43e97b 0%, #2ed573 100%);
+    color: white;
+}
+
+.point-emoji {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.point-value {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.point-label {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* 水豚 */
+.capybara-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.capybara-wrapper {
+    display: inline-block;
+    padding: 40px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.capybara {
+    font-size: 80px;
+    animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.capybara-accessories {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+}
+
+.capybara-accessories span {
+    font-size: 24px;
+}
+
+.capybara-name {
+    color: white;
+    font-weight: bold;
+    margin-top: 15px;
+    font-size: 20px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* 进度条 */
+.progress-container {
+    margin-top: 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 16px;
+    background: #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9f43 0%, #2ed573 100%);
+    border-radius: 8px;
+    transition: width 0.5s ease;
+}
+
+/* 打卡按钮 */
+.checkin-btn {
+    display: block;
+    width: 160px;
+    height: 160px;
+    margin: 30px auto;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff9f43 0%, #ff6b35 100%);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.checkin-btn:hover {
+    transform: scale(1.05);
+}
+
+.checkin-btn:active {
+    transform: scale(0.95);
+}
+
+.checkin-btn .emoji {
+    font-size: 50px;
+}
+
+/* 庆祝动画 */
+.celebration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.confetti {
+    position: absolute;
+    font-size: 40px;
+    animation: fly 1.5s ease-out forwards;
+}
+
+@keyframes fly {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(0); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(720deg) scale(1.5); }
+}
+
+/* 奖励网格 */
+.rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.reward-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.reward-card.available {
+    border-color: #ff9f43;
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cc 100%);
+}
+
+.reward-card.locked {
+    opacity: 0.6;
+}
+
+.reward-emoji {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.reward-name {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.reward-cost {
+    color: #ff6b35;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.redeem-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.reward-card.available .redeem-btn {
+    background: linear-gradient(135deg, #ff9f43 0%, #ff6b35 100%);
+    color: white;
+}
+
+.reward-card.locked .redeem-btn {
+    background: #e0e0e0;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* 记录列表 */
+.records-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.record-item {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-left: 4px solid;
+}
+
+.record-item.task {
+    border-left-color: #2ed573;
+    background: linear-gradient(135deg, #f0fff4 0%, #e6ffed 100%);
+}
+
+.record-item.redeem {
+    border-left-color: #ff6b35;
+    background: linear-gradient(135deg, #fff5f0 0%, #ffe4d6 100%);
+}
+
+.record-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.record-emoji {
+    font-size: 24px;
+}
+
+.record-desc {
+    flex: 1;
+    margin-left: 10px;
+    font-weight: 500;
+}
+
+.record-change {
+    text-align: right;
+    font-weight: bold;
+}
+
+.record-change.positive {
+    color: #2ed573;
+}
+
+.record-change.negative {
+    color: #ff6b35;
+}
+
+.record-time {
+    color: #999;
+    font-size: 13px;
+}
+
+/* 宠物页面 */
+.stages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.stage-item {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border: 2px solid;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stage-item.locked {
+    border-color: #e0e0e0;
+    opacity: 0.6;
+}
+
+.stage-item.unlocked {
+    border-color: #2ed573;
+    background: linear-gradient(135deg, #f0fff4 0%, #e6ffed 100%);
+}
+
+.stage-item.current {
+    border-color: #ff9f43;
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cc 100%);
+    box-shadow: 0 4px 20px rgba(255, 159, 67, 0.3);
+}
+
+.stage-emoji {
+    font-size: 40px;
+}
+
+.stage-info {
+    flex: 1;
+    margin-left: 15px;
+}
+
+.stage-name {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.stage-required {
+    color: #666;
+    font-size: 14px;
+}
+
+.stage-accessories {
+    display: flex;
+    gap: 5px;
+}
+
+.stage-accessories span {
+    font-size: 24px;
+}
+
+/* 重置按钮 */
+.reset-btn {
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #f0f0f0;
+    color: #666;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.reset-btn:hover {
+    background: #e0e0e0;
+}
+
+/* 提示消息 */
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 30px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 500;
+    z-index: 2000;
+    animation: slideDown 0.3s;
+}
+
+.toast.success {
+    background: linear-gradient(135deg, #43e97b 0%, #2ed573 100%);
+}
+
+.toast.error {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
